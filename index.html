@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FAST-UP公式LINEへ移動中…</title>
+<style>
+  body{font-family:-apple-system,"Hiragino Sans",sans-serif;text-align:center;padding-top:38vh;color:#333;background:#fff}
+  a{color:#06c43d;font-weight:bold}
+</style>
+</head>
+<body>
+FAST-UP公式LINEへ移動中…<br><br>
+<a id="fallback" href="#">自動で移動しない場合はこちら</a>
+<script>
+(function(){
+  var GAS = 'https://script.google.com/macros/s/AKfycbxhwsLN9V0GBqCQeNVyNaa09Bb-KoqXF9z7Az7t3AcIK0Rmd4VTCXpZTg6UKTB4ahGMbQ/exec';
+  var TARGETS = {
+    nankan: 'https://liff.line.me/1661481351-x5lAkQZW/landing?follow=%40916kpbhf&lp=LGpYfD&liff_id=1661481351-x5lAkQZW',
+    suisen: 'https://liff.line.me/1661481351-x5lAkQZW/landing?follow=%40916kpbhf&lp=8hkfzC&liff_id=1661481351-x5lAkQZW'
+  };
+  var q = new URLSearchParams(location.search);
+  var v = q.get('v') || 'unknown';
+  var ch = (q.get('ch') === 'suisen' || /^S/i.test(v)) ? 'suisen' : 'nankan';
+  var target = TARGETS[ch] + '&v=' + encodeURIComponent(v);
+  document.getElementById('fallback').href = target;
+
+  // クリック記録ビーコン（GASシートへ）。keepaliveで遷移後も送信が生き残る
+  var beacon = GAS + '?v=' + encodeURIComponent(v) + '&ch=' + ch;
+  try { fetch(beacon, {mode: 'no-cors', keepalive: true}); }
+  catch (e) { try { new Image().src = beacon; } catch (e2) {} }
+
+  // ビーコン発射の猶予をわずかに置いてからLINEへ（体感は即時）
+  setTimeout(function(){ location.replace(target); }, 250);
+})();
+</script>
+</body>
+</html>
