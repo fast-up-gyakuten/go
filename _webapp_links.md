@@ -6,8 +6,8 @@ GAS側のURLが変わっても（200バージョン上限・移行等）、**こ
 
 | 用途 | 固定の入口URL（配布用・不変） | 現在の転送先（GAS exec・可変） |
 |------|------------------------------|-------------------------------|
-| 人事 工程ナビ（管理者） | https://fast-up-gyakuten.github.io/go/jinji | AKfycbyLyh… /exec |
-| 研修生ページ | https://fast-up-gyakuten.github.io/go/kenshu | AKfycbyLyh… /exec?page=student |
+| 人事 工程ナビ（管理者） | https://fast-up-gyakuten.github.io/go/jinji | AKfycbzvTa3Z… /exec（新プロジェクト 1HYWXCdx5M…・2026-12-11移行） |
+| 研修生ページ | https://fast-up-gyakuten.github.io/go/kenshu | AKfycbzvTa3Z… /exec?page=student（新プロジェクト・2026-12-11移行） |
 | アルバイト共有・研修工程トラッカー | https://fast-up-gyakuten.github.io/go/baito | AKfycbyjoUgTA… /exec |
 | （未特定・要リネーム） | https://fast-up-gyakuten.github.io/go/app1 | AKfycbxqIKAo… /exec |
 
