@@ -20,13 +20,16 @@ FAST-UP公式LINEへ移動中…<br><br>
   //   旧 liff.line.me(LIFF) / liff-gateway.lineml.jp(エルメ中継) は、LINEアプリ外のブラウザ(note内蔵ブラウザ等)で
   //   開くと必ずログイン(access.line.me)を要求し友だち追加できなかった＝クリックされても登録されない主因だった。
   //   line.me/R/ti/p/@{basicID} はLINEアプリを直接開く友だち追加ディープリンク(実機でアプリ起動→友だち追加を確認済み)。
-  //   難関・推薦・化学は同一アカウント(@916kpbhf)のため両ch同一リンク。チャンネル/記事別のクリックはビーコンで記録。
+  //   難関・推薦・化学・受験親は同一アカウント(@916kpbhf)のため全ch同一リンク。チャンネル/記事別のクリックはビーコンで記録。
   //   ※LIFFのlp(エルメ振り分けタグ)は廃止＝計測より確実な登録を優先(ユーザー判断 2026-12-12)。
+  //   2026-12-13: chを原値保持に変更。旧実装はsuisen以外を全てnankanに丸め、ch=oya(受験親)/ch=kagaku(勉強の科学)の
+  //     クリックがnankanに混ざって誤計測されていた。転送先は全ch同一(@916kpbhf)のまま、ビーコンのch帰属だけ正す。
   var LINE_ADD = 'https://line.me/R/ti/p/@916kpbhf';
-  var TARGETS = { nankan: LINE_ADD, suisen: LINE_ADD };
+  var TARGETS = { nankan: LINE_ADD, suisen: LINE_ADD, kagaku: LINE_ADD, oya: LINE_ADD };
   var q = new URLSearchParams(location.search);
   var v = q.get('v') || 'unknown';
-  var ch = (q.get('ch') === 'suisen' || /^S/i.test(v)) ? 'suisen' : 'nankan';
+  var raw = (q.get('ch') || '').toLowerCase();
+  var ch = TARGETS[raw] ? raw : (/^S/i.test(v) ? 'suisen' : 'nankan');  // 既知chは保持・未知/空はv接頭辞で推定
   // 友だち追加ディープリンクはクエリを取らないため &v= は付与しない（クリックは下のビーコンで記録済み）。
   var target = TARGETS[ch];
   document.getElementById('fallback').href = target;
