@@ -17,8 +17,10 @@ FAST-UP公式LINEへ移動中…<br><br>
 (function(){
   var GAS = 'https://script.google.com/macros/s/AKfycbxhwsLN9V0GBqCQeNVyNaa09Bb-KoqXF9z7Az7t3AcIK0Rmd4VTCXpZTg6UKTB4ahGMbQ/exec';
   var TARGETS = {
-    // nankan: 現行の実CTA（L Message経由 liff-gateway.lineml.jp / lp=lzUmTw）に更新（2026-08-02）
-    nankan: 'https://liff-gateway.lineml.jp/landing?follow=%40916kpbhf&lp=lzUmTw&liff_id=1661481351-x5lAkQZW',
+    // nankan: LINE公式LIFF(liff.line.me)へ統一（2026-12-12）。旧 liff-gateway.lineml.jp はエルメ中継で
+    //   ブラウザ開き→LINE非遷移の摩擦があり、難関note 67クリック→登録1の主因だった。推薦と同形(liff.line.me)に揃え、
+    //   同一liff_id・同一lp=lzUmTwのままLINEアプリで直接友だち追加できるよう修正（実機で友だち追加→記録を確認済み）。
+    nankan: 'https://liff.line.me/1661481351-x5lAkQZW/landing?follow=%40916kpbhf&lp=lzUmTw&liff_id=1661481351-x5lAkQZW',
     suisen: 'https://liff.line.me/1661481351-x5lAkQZW/landing?follow=%40916kpbhf&lp=8hkfzC&liff_id=1661481351-x5lAkQZW'
   };
   var q = new URLSearchParams(location.search);
