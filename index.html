@@ -21,13 +21,14 @@ FAST-UP公式サイトへ移動中…<br><br>
   //   「どの記事→サイト訪問」を完全計測 ③サイト上に無料カウンセリング申込＋LINE登録ボタンの両方があり、確定リードもLINEも拾える。
   //   記事別・チャンネル別はUTMでGAへ渡す(utm_content=v / utm_campaign=ch)。クリック自体は従来通り下のビーコンでも記録。
   //   ※LINE直リンク(@916kpbhf ディープリンク / lp=付きLIFF)は行き止まり/ログイン壁のため着地には使わない。
-  var SITE = 'https://fast-up.jp/';
+  // ルーティング(2026-12-16): 推薦入試=総合型選抜アカウント → 専用LP /sogo、他(難関/科学/親)は トップ。
+  var SITE = { nankan: 'https://fast-up.jp/', suisen: 'https://fast-up.jp/sogo', kagaku: 'https://fast-up.jp/', oya: 'https://fast-up.jp/' };
   var q = new URLSearchParams(location.search);
   var v = q.get('v') || 'unknown';
   var raw = (q.get('ch') || '').toLowerCase();
-  var KNOWN = { nankan: 1, suisen: 1, kagaku: 1, oya: 1 };
-  var ch = KNOWN[raw] ? raw : (/^S/i.test(v) ? 'suisen' : 'nankan');  // 既知chは保持・未知/空はv接頭辞で推定
-  var target = SITE + '?utm_source=note&utm_medium=cta&utm_campaign=' + ch + '&utm_content=' + encodeURIComponent(v);
+  var ch = SITE[raw] ? raw : (/^S/i.test(v) ? 'suisen' : 'nankan');  // 既知chは保持・未知/空はv接頭辞で推定
+  var base = SITE[ch] || 'https://fast-up.jp/';
+  var target = base + '?utm_source=note&utm_medium=cta&utm_campaign=' + ch + '&utm_content=' + encodeURIComponent(v);
   document.getElementById('fallback').href = target;
 
   // クリック記録ビーコン（GASシートへ）。keepaliveで遷移後も送信が生き残る
