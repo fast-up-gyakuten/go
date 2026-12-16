@@ -4,34 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>FAST-UP公式LINEへ移動中…</title>
+<title>FAST-UP公式サイトへ移動中…</title>
 <style>
   body{font-family:-apple-system,"Hiragino Sans",sans-serif;text-align:center;padding-top:38vh;color:#333;background:#fff}
   a{color:#06c43d;font-weight:bold}
 </style>
 </head>
 <body>
-FAST-UP公式LINEへ移動中…<br><br>
+FAST-UP公式サイトへ移動中…<br><br>
 <a id="fallback" href="#">自動で移動しない場合はこちら</a>
 <script>
 (function(){
   var GAS = 'https://script.google.com/macros/s/AKfycbwGPz0cgjzfghjd-TjMfT0e2R6scS9H02ZrpixJep1n416keJcOrvl3c75dND_R8IAVRA/exec';
-  // LINE公式アカウント友だち追加リンク（@916kpbhf = FAST-UP逆転塾 公式LINE）へ統一（2026-12-12）。
-  //   旧 liff.line.me(LIFF) / liff-gateway.lineml.jp(エルメ中継) は、LINEアプリ外のブラウザ(note内蔵ブラウザ等)で
-  //   開くと必ずログイン(access.line.me)を要求し友だち追加できなかった＝クリックされても登録されない主因だった。
-  //   line.me/R/ti/p/@{basicID} はLINEアプリを直接開く友だち追加ディープリンク(実機でアプリ起動→友だち追加を確認済み)。
-  //   難関・推薦・化学・受験親は同一アカウント(@916kpbhf)のため全ch同一リンク。チャンネル/記事別のクリックはビーコンで記録。
-  //   ※LIFFのlp(エルメ振り分けタグ)は廃止＝計測より確実な登録を優先(ユーザー判断 2026-12-12)。
-  //   2026-12-13: chを原値保持に変更。旧実装はsuisen以外を全てnankanに丸め、ch=oya(受験親)/ch=kagaku(勉強の科学)の
-  //     クリックがnankanに混ざって誤計測されていた。転送先は全ch同一(@916kpbhf)のまま、ビーコンのch帰属だけ正す。
-  var LINE_ADD = 'https://line.me/R/ti/p/@916kpbhf';
-  var TARGETS = { nankan: LINE_ADD, suisen: LINE_ADD, kagaku: LINE_ADD, oya: LINE_ADD };
+  // 2026-12-16: 着地をLINE直ではなく FAST-UP公式サイト(fast-up.jp)へ変更（ユーザー判断）。
+  //   狙い: ①noteアプリ内ブラウザでも必ず開く実ページ＝ログイン壁/行き止まりを回避 ②自社サイト＝GTM(GTM-TB6TTG4)で
+  //   「どの記事→サイト訪問」を完全計測 ③サイト上に無料カウンセリング申込＋LINE登録ボタンの両方があり、確定リードもLINEも拾える。
+  //   記事別・チャンネル別はUTMでGAへ渡す(utm_content=v / utm_campaign=ch)。クリック自体は従来通り下のビーコンでも記録。
+  //   ※LINE直リンク(@916kpbhf ディープリンク / lp=付きLIFF)は行き止まり/ログイン壁のため着地には使わない。
+  var SITE = 'https://fast-up.jp/';
   var q = new URLSearchParams(location.search);
   var v = q.get('v') || 'unknown';
   var raw = (q.get('ch') || '').toLowerCase();
-  var ch = TARGETS[raw] ? raw : (/^S/i.test(v) ? 'suisen' : 'nankan');  // 既知chは保持・未知/空はv接頭辞で推定
-  // 友だち追加ディープリンクはクエリを取らないため &v= は付与しない（クリックは下のビーコンで記録済み）。
-  var target = TARGETS[ch];
+  var KNOWN = { nankan: 1, suisen: 1, kagaku: 1, oya: 1 };
+  var ch = KNOWN[raw] ? raw : (/^S/i.test(v) ? 'suisen' : 'nankan');  // 既知chは保持・未知/空はv接頭辞で推定
+  var target = SITE + '?utm_source=note&utm_medium=cta&utm_campaign=' + ch + '&utm_content=' + encodeURIComponent(v);
   document.getElementById('fallback').href = target;
 
   // クリック記録ビーコン（GASシートへ）。keepaliveで遷移後も送信が生き残る
